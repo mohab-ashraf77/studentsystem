@@ -1,1 +1,36 @@
-/* Page-specific styles for admin.html */
+.admin-section {
+  margin-bottom: 24px;
+}
+
+.admin-section-title {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.add-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.add-course-grid textarea {
+  grid-column: span 2;
+}
+
+.course-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .add-course-grid textarea {
+    grid-column: auto;
+  }
+}

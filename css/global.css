@@ -1,6 +1,4 @@
-/* =========================================================
-   CourseReg - Global Theme, Variables, Navbar, Cards & Forms
-   ========================================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -54,7 +52,7 @@ a:hover {
   color: #8b6eff;
 }
 
-/* ---------- Top Navbar ---------- */
+
 .navbar {
   display: flex;
   align-items: center;
@@ -115,7 +113,7 @@ a:hover {
   font-weight: 500;
 }
 
-/* ---------- Shared Containers & Cards ---------- */
+
 .container {
   width: 100%;
   max-width: 1180px;
@@ -132,7 +130,7 @@ a:hover {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- Typography & Page Headers ---------- */
+
 .page-header {
   display: flex;
   flex-wrap: wrap;
@@ -154,7 +152,7 @@ a:hover {
   margin-top: 4px;
 }
 
-/* ---------- Shared Forms & Inputs ---------- */
+
 .form-group {
   margin-bottom: 18px;
 }
@@ -187,7 +185,7 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(79, 38, 233, 0.22);
 }
 
-/* ---------- Shared Buttons ---------- */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -243,7 +241,6 @@ input:focus, select:focus, textarea:focus {
   font-size: 0.8rem;
 }
 
-/* ---------- Grids, Badges & Tables ---------- */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -286,7 +283,6 @@ th {
   letter-spacing: 0.04em;
 }
 
-/* ---------- Shared Footer ---------- */
 footer {
   text-align: center;
   padding: 20px 16px;
