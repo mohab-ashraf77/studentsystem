@@ -4,7 +4,7 @@ const DEFAULT_DB = {
   deadlinePassed: false,
   minCredits: 12,
   maxCredits: 18,
-  currentUser: null, // { id, name, email, role: "student" | "admin" }
+  currentUser: null, 
   students: [
     {
       id: "S1001",
@@ -21,7 +21,7 @@ const DEFAULT_DB = {
       name: "Sara Jenkins",
       email: "sara@university.edu",
       password: "password123",
-      hold: true, // Active academic/financial hold demo
+      hold: true, 
       completedCourses: ["CS101"],
       registeredCourses: [],
       waitlistedCourses: []
@@ -61,7 +61,7 @@ const DEFAULT_DB = {
       days: "Tue / Thu",
       time: "12:00 - 13:30",
       capacity: 25,
-      enrolled: 25, // Full course for waitlist testing
+      enrolled: 25,
       prereq: "CS101",
       waitlist: [],
       description: "Relational modeling, ER diagrams, SQL, normalization, and transaction management."
@@ -74,10 +74,10 @@ const DEFAULT_DB = {
       instructor: "Dr. Linus Torvalds",
       credits: 4,
       days: "Mon / Wed",
-      time: "10:00 - 11:30", // Intentional schedule conflict with CS201
+      time: "10:00 - 11:30", 
       capacity: 30,
       enrolled: 18,
-      prereq: "CS201", // Prerequisite check demo
+      prereq: "CS201", 
       waitlist: [],
       description: "Processes, threads, CPU scheduling, memory management, and file systems."
     },
@@ -104,25 +104,50 @@ function getDB() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
     return JSON.parse(JSON.stringify(DEFAULT_DB));
   }
-  return JSON.parse(raw);
+
+  const db = JSON.parse(raw);
+  let changed = false;
+  if (!Array.isArray(db.students)) {
+    db.students = [];
+    changed = true;
+  }
+  if (!Array.isArray(db.admins)) {
+    db.admins = [];
+    changed = true;
+  }
+
+  const demoStudent = DEFAULT_DB.students[0];
+  if (!db.students.some(student => student.id === demoStudent.id)) {
+    db.students.unshift(JSON.parse(JSON.stringify(demoStudent)));
+    changed = true;
+  }
+
+  const demoAdmin = DEFAULT_DB.admins[0];
+  if (!db.admins.some(admin => admin.id === demoAdmin.id)) {
+    db.admins.unshift(JSON.parse(JSON.stringify(demoAdmin)));
+    changed = true;
+  }
+
+  if (changed) saveDB(db);
+  return db;
 }
 
 function saveDB(db) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
 }
 
+getDB();
+
 function resetDB() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
   window.location.reload();
 }
-// ==========================================
-// SHARED AUTH & REGISTRATION ENGINE
-// ==========================================
+
 
 function getActiveStudent(db) {
   const userId = db.currentUser && db.currentUser.role === 'student'
     ? db.currentUser.id
-    : 'S1001'; // Fallback for direct page testing
+    : 'S1001'; 
   return db.students.find(s => s.id === userId) || db.students[0];
 }
 
@@ -133,8 +158,15 @@ function logoutUser() {
   window.location.href = 'index.html';
 }
 
+function requireRole(role) {
+  const db = getDB();
+  const user = db.currentUser;
+  const accounts = role === 'admin' ? db.admins : db.students;
+  const accountExists = user && accounts.some(account => account.id === user.id);
+  return Boolean(user && user.role === role && accountExists);
+}
+
 function parseTimeRange(timeStr) {
-  // Expected format: "10:00 - 11:30"
   const [startStr, endStr] = timeStr.split('-').map(t => t.trim());
   const toMinutes = (t) => {
     const [h, m] = t.split(':').map(Number);
@@ -168,17 +200,16 @@ function registerCourse(courseId) {
     return { ok: false, type: 'danger', message: 'Invalid student or course record.' };
   }
 
-  // 1. Add/Drop Deadline Check
   if (db.deadlinePassed) {
     return { ok: false, type: 'danger', message: 'Registration is currently CLOSED by the administrator.' };
   }
 
-  // 2. Administrative Hold Check
+  
   if (student.hold) {
     return { ok: false, type: 'danger', message: 'Registration blocked: Your account has an active administrative hold.' };
   }
 
-  // 3. Duplicate Enrollment / Waitlist Check
+  
   if (student.registeredCourses.includes(courseId)) {
     return { ok: false, type: 'warning', message: `You are already registered for ${course.code}.` };
   }
@@ -186,12 +217,12 @@ function registerCourse(courseId) {
     return { ok: false, type: 'warning', message: `You are already on the waitlist for ${course.code}.` };
   }
 
-  // 4. Prerequisite Check
+ 
   if (course.prereq && course.prereq !== 'None' && !student.completedCourses.includes(course.prereq)) {
     return { ok: false, type: 'danger', message: `Prerequisite missing: You must complete ${course.prereq} before enrolling in ${course.code}.` };
   }
 
-  // 5. Schedule Conflict Check (against registered + waitlisted courses)
+  
   const activeCourses = db.courses.filter(c =>
     student.registeredCourses.includes(c.id) || student.waitlistedCourses.includes(c.id)
   );
@@ -204,7 +235,7 @@ function registerCourse(courseId) {
     };
   }
 
-  // 6. Maximum Credit Limit Check
+  
   const currentCredits = db.courses
     .filter(c => student.registeredCourses.includes(c.id))
     .reduce((sum, c) => sum + Number(c.credits), 0);
@@ -217,7 +248,7 @@ function registerCourse(courseId) {
     };
   }
 
-  // 7. Capacity Check -> Enroll OR Waitlist
+  
   if (course.enrolled < course.capacity) {
     student.registeredCourses.push(courseId);
     course.enrolled += 1;
@@ -233,4 +264,52 @@ function registerCourse(courseId) {
       message: `${course.code} is full. Added to waitlist (Position #${course.waitlist.length}).`
     };
   }
+}
+
+function dropCourse(courseId) {
+  const db = getDB();
+  if (!db.currentUser || db.currentUser.role !== 'student') {
+    return { ok: false, message: 'Please sign in as a student to drop a course.' };
+  }
+
+  const student = db.students.find(item => item.id === db.currentUser.id);
+  const course = db.courses.find(item => item.id === courseId);
+  if (!student || !course) {
+    return { ok: false, message: 'Invalid student or course record.' };
+  }
+
+  if (student.waitlistedCourses.includes(courseId)) {
+    student.waitlistedCourses = student.waitlistedCourses.filter(id => id !== courseId);
+    course.waitlist = course.waitlist.filter(id => id !== student.id);
+    saveDB(db);
+    return { ok: true, message: `Removed from the ${course.code} waitlist.` };
+  }
+
+  if (!student.registeredCourses.includes(courseId)) {
+    return { ok: false, message: `You are not registered for ${course.code}.` };
+  }
+
+  student.registeredCourses = student.registeredCourses.filter(id => id !== courseId);
+  course.enrolled = Math.max(0, course.enrolled - 1);
+
+  let promotedStudent = null;
+  while (course.waitlist.length > 0) {
+    const nextStudentId = course.waitlist.shift();
+    const nextStudent = db.students.find(item =>
+      item.id === nextStudentId && item.waitlistedCourses.includes(courseId)
+    );
+    if (!nextStudent) continue;
+
+    nextStudent.waitlistedCourses = nextStudent.waitlistedCourses.filter(id => id !== courseId);
+    nextStudent.registeredCourses.push(courseId);
+    course.enrolled += 1;
+    promotedStudent = nextStudent;
+    break;
+  }
+
+  saveDB(db);
+  const message = promotedStudent
+    ? `Dropped ${course.code}. ${promotedStudent.name} was promoted from the waitlist.`
+    : `Dropped ${course.code}.`;
+  return { ok: true, message };
 }
