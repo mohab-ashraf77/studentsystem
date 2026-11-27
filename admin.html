@@ -27,14 +27,72 @@
        <button onclick="logoutUser()" class="btn btn-secondary btn-sm">Sign Out</button>
     </nav>
   </header>
+  </header>
 
   <main class="container">
-    <!-- Build admin.html content here -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Administrator Dashboard</h1>
+        <p class="page-subtitle">Manage courses, capacities, deadlines, and student holds</p>
+      </div>
+      <button id="deadlineBtn" class="btn btn-secondary" onclick="toggleDeadline()"></button>
+    </div>
+
+    <div class="card admin-section">
+      <h2 class="admin-section-title">Add New Course</h2>
+      <form id="addCourseForm" class="add-course-grid">
+        <input type="text" id="cCode" placeholder="Code (e.g. CS 310)" required />
+        <input type="text" id="cTitle" placeholder="Course Title" required />
+        <input type="text" id="cDepartment" placeholder="Department" required />
+        <input type="text" id="cInstructor" placeholder="Instructor" required />
+        <input type="text" id="cDays" placeholder="Days (Mon / Wed)" required />
+        <input type="text" id="cTime" placeholder="Time (14:00 - 15:30)" required />
+        <input type="number" id="cCredits" placeholder="Credits" min="1" max="6" value="3" required />
+        <input type="number" id="cCap" placeholder="Capacity" min="1" value="30" required />
+        <input type="text" id="cPrereq" placeholder="Prerequisite (optional)" />
+        <textarea id="cDescription" placeholder="Course description" rows="2" required></textarea>
+        <div class="course-form-actions">
+          <button type="submit" id="saveCourseBtn" class="btn btn-primary">Add Course</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary" hidden>Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card table-wrap admin-section">
+      <h2 class="admin-section-title">Course Inventory &amp; Enrollment Reports</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Schedule</th>
+            <th>Enrolled / Cap</th>
+            <th>Waitlist</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminCoursesBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card table-wrap">
+      <h2 class="admin-section-title">Student Records &amp; Holds</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Registered Courses</th>
+            <th>Hold Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="adminStudentsBody"></tbody>
+      </table>
+    </div>
   </main>
 
-  <footer>
-    &copy; 2026 CourseReg Inc. All rights reserved. Built for higher education excellence.
-  </footer>
+  <footer>&copy; 2026 CourseReg Inc. All rights reserved.</footer>
 
   <script src="js/global.js"></script>
   <script src="js/admin.js"></script>

@@ -1,0 +1,56 @@
+
+* {
+    margin: 0;
+    padding: 0;
+}
+.name p{
+    margin-bottom: 15px;
+}
+.cards{
+    margin-left: 30px;
+    width: 90%;
+    display: flex;
+    gap: 20px;
+    min-height: 140px;
+    margin-bottom: 15px;
+}
+.card{
+    background: rgba(47, 47, 107, 0.4);
+    border-radius: 20px;
+    overflow: hidden;
+    width: 35%;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.193);
+    transition: 0.2s;
+    border: 1px solid rgba(19, 19, 42, 0.777);
+    text-align: center;
+}
+.card h3{
+    font-size: 23px;
+}
+.card p{
+    margin:15px auto;
+    font-size:20px;
+}
+.complete,.creditSection{
+    width: 90%;
+    min-height: auto;
+    background-color:rgba(47, 47, 107, 0.4) ;
+    border-radius:20px ;
+    margin: 15px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.193);
+    transition: 0.2s;
+    border: 1px solid rgba(19, 19, 42, 0.777);
+
+}
+.complete h2 ,.creditSection h2{
+    margin: 10px;
+}
+.courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 15px;
+}
+.creditSection p{
+    margin: 10px;
+}

@@ -1,0 +1,5 @@
+.empty-schedule {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px 12px;
+}

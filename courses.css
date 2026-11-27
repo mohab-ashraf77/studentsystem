@@ -1,0 +1,59 @@
+
+.filter-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  width: 220px;
+}
+
+.dept-select {
+  width: 180px;
+}
+
+.alert-box {
+  display: none;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.course-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.course-title {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.course-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.course-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.course-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.course-actions .btn {
+  flex: 1;
+}

@@ -23,11 +23,39 @@
       <a href="courses.html">Course Catalog</a>
       <a href="schedule.html">My Schedule</a>
       <a href="admin.html">Admin</a>
+      <span class="badge badge-success">System Status: Online</span>
+      <button onclick="logoutUser()" class="btn btn-secondary btn-sm">Sign Out</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- Build student-dashboard.html content here -->
+    <div class="name">
+      <h1>Welcome back,<span id="StudentName">Student</span></h1>
+      <p>Student ID: <span id="StudentId" ></span></p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Enrolled credits</h3>
+        <p id="credits">0</p>
+      </div>
+      <div class="card">
+        <h3>Registered</h3>
+        <p id="CourseCount">0</p>
+      </div>
+      <div class="card">
+        <h3>Hold Status</h3>
+        <p id="holdStatue">No hold</p>
+      </div>
+    </div>
+    <div class="complete">
+      <h2>Completed Courses</h2>
+      <div id="completedCourses" class="courses-list"></div>
+    </div>
+    <div class="creditSection">
+      <h2>Credit Requirements</h2>
+      <p>Minimum Credits: <span id="minCredits"></span></p>
+      <p>Maximum Credits: <span id="maxCredits"></span></p>
+  </div>
   </main>
 
   <footer>

@@ -1,0 +1,82 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.info{
+    background-color:rgba(47, 47, 107, 0.4) ;
+    border:1px solid rgba(19, 19, 42, 0.777) ;
+    border-radius: 20px;
+    padding: 15px;
+    width:90%;
+    margin-top: 15px;
+}
+.info h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.info p {
+    font-size: 15px;
+}
+.cards{
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}   
+.card{
+    background-color: rgba(47, 47, 107, 0.4);
+    border: 1px solid rgba(19, 19, 42, 0.777);
+    border-radius: 20px;
+    margin: 10px;
+}
+.last{
+    width: 90%;
+}
+.card b{
+    display: block;
+    margin-bottom: 8px;
+}
+.description{
+    background-color: rgba(47, 47, 107, 0.4);
+    border: 1px solid rgba(19, 19, 42, 0.777);
+    border-radius: 20px;
+    padding: 15px;
+    width: 90%;
+    margin-bottom: 15px;
+}
+.description h3{
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+.description p{
+    font-size: 17px;
+}
+.course-buttons{
+    display: flex;
+    gap: 20px;
+    width: 90%;
+    margin: 15px;
+}
+.course-buttons button{
+    width: 47%;
+    min-height:50px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+#enrollBtn{
+    background-color:#908bf3 ;
+    color:#FFFF ;
+    border: #B7B4F5;
+}
+#waitlistBtn{
+    background-color: #7a4dc8;
+    color: #ffffff;
+    border: #7a4dc8;
+}
+.course-buttons button:hover {
+    transform: translateY(-3px);
+}

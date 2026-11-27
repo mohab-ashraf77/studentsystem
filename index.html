@@ -6,6 +6,7 @@
   <title>CourseReg — Sign In</title>
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
   <header class="navbar">
@@ -19,17 +20,89 @@
       <span>CourseReg</span>
     </a>
     <nav class="nav-links">
-      <a href="student-dashboard.html">Dashboard</a>
-      <a href="courses.html">Course Catalog</a>
-      <a href="schedule.html">My Schedule</a>
-      <a href="admin.html">Admin</a>
       <span class="badge badge-success">System Status: Online</span>
     </nav>
-    
   </header>
 
-  <main class="container">
-    <!-- Build index.html content here -->
+  <main class="container auth-container">
+    <section class="auth-card">
+      <h1>Welcome</h1>
+      <p class="auth-subtitle">University Student Course Registration System</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button type="button" class="auth-tab active" id="loginTab" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="auth-tab" id="registerTab" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <section id="loginPanel" role="tabpanel">
+        <form id="loginForm">
+          <label for="loginRole">Account type</label>
+          <select id="loginRole">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <label for="email">University email</label>
+          <input type="email" id="email" placeholder="Enter your university email" autocomplete="username" required>
+
+          <label for="password">Password</label>
+          <div class="password-container">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <i class="fa-solid fa-eye" id="eye" aria-label="Show password" role="button" tabindex="0"></i>
+          </div>
+
+          <button type="submit" class="auth-primary">Sign in to Dashboard</button>
+        </form>
+
+        <p id="loginMessage" class="auth-message" aria-live="polite"></p>
+        <div class="demo-sign-in">
+          <p>Just exploring? Try a demo account</p>
+          <div class="demo-buttons">
+            <button type="button" class="demo-button" id="adminDemo">Sign in as Admin</button>
+            <button type="button" class="demo-button" id="studentDemo">Sign in as Student</button>
+          </div>
+          <p class="demo-credentials">
+            Student: alex@university.edu / password123<br>
+            Admin: admin@university.edu / admin123
+          </p>
+        </div>
+      </section>
+
+      <section id="registerPanel" role="tabpanel" hidden>
+        <form id="registerForm">
+          <label for="registerRole">Create account as</label>
+          <select id="registerRole">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <label for="registerName">Full name</label>
+          <input type="text" id="registerName" autocomplete="name" required>
+
+          <label for="registerEmail">University email</label>
+          <input type="email" id="registerEmail" autocomplete="email" required>
+          <p id="emailAvailability" class="field-message" aria-live="polite"></p>
+
+          <label for="registerPhone">Phone number</label>
+          <input type="tel" id="registerPhone" placeholder="11 digits" autocomplete="tel" required>
+
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" autocomplete="new-password" minlength="8" required>
+
+          <button type="submit" class="auth-primary">Continue to verification</button>
+        </form>
+
+        <div id="verificationPanel" hidden>
+          <p id="verificationMessage" class="auth-message" aria-live="polite"></p>
+          <form id="verificationForm">
+            <label for="verificationCode">Demo verification code</label>
+            <input type="text" id="verificationCode" inputmode="numeric" maxlength="6" required>
+            <button type="submit" class="auth-primary">Verify and create account</button>
+          </form>
+        </div>
+        <p id="registerMessage" class="auth-message" aria-live="polite"></p>
+      </section>
+    </section>
   </main>
 
   <footer>
