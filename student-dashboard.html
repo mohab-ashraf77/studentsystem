@@ -56,6 +56,46 @@
       <p>Minimum Credits: <span id="minCredits"></span></p>
       <p>Maximum Credits: <span id="maxCredits"></span></p>
   </div>
+
+    <div class="transcriptSection">
+      <div class="section-header">
+        <h2>Academic Transcript &amp; Course Grades</h2>
+        <div class="section-actions">
+          <span class="badge badge-purple" id="transcriptGpa">GPA: 0.00</span>
+          <button type="button" id="toggleTranscriptBtn" class="btn btn-primary btn-sm">View Academic Transcript</button>
+        </div>
+      </div>
+      <div id="transcriptPanel" hidden>
+        <p class="section-meta">Completed Credits: <strong id="transcriptCredits">0</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Code</th>
+                <th>Course Title</th>
+                <th>Term</th>
+                <th>Credits</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="transcriptBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="holdsSection">
+      <div class="section-header">
+        <h2>Academic Holds</h2>
+        <div class="section-actions">
+          <span class="badge" id="academicHoldBadge">No Active Holds</span>
+          <button type="button" id="toggleHoldsBtn" class="btn btn-secondary btn-sm">View Academic Holds</button>
+        </div>
+      </div>
+      <div id="holdsPanel" hidden>
+        <div id="holdsDetails"></div>
+      </div>
+    </div>
   </main>
 
   <footer>

@@ -313,3 +313,92 @@ function dropCourse(courseId) {
     : `Dropped ${course.code}.`;
   return { ok: true, message };
 }
+
+const DEFAULT_GRADE_RECORDS = {
+  CS101: { code: "CS 101", title: "Introduction to Computer Science", term: "Spring 2026", credits: 3, grade: "A", points: 4.0 },
+  MATH101: { code: "MATH 101", title: "Calculus I", term: "Spring 2026", credits: 3, grade: "B+", points: 3.3 }
+};
+
+function viewCourseGrades(studentId) {
+  const db = getDB();
+  const student = studentId
+    ? db.students.find(item => item.id === studentId)
+    : getActiveStudent(db);
+  if (!student) return [];
+
+  if (Array.isArray(student.transcript) && student.transcript.length > 0) {
+    return student.transcript;
+  }
+
+  return (student.completedCourses || []).map(courseId => {
+    if (DEFAULT_GRADE_RECORDS[courseId]) {
+      return DEFAULT_GRADE_RECORDS[courseId];
+    }
+    const course = db.courses.find(c => c.id === courseId);
+    return {
+      code: course ? course.code : courseId,
+      title: course ? course.title : "Completed Course",
+      term: "Prior Term",
+      credits: course ? Number(course.credits) : 3,
+      grade: "P",
+      points: 4.0
+    };
+  });
+}
+
+function viewAcademicTranscript(studentId) {
+  const db = getDB();
+  const student = studentId
+    ? db.students.find(item => item.id === studentId)
+    : getActiveStudent(db);
+  if (!student) {
+    return { studentId: "", studentName: "", gpa: "0.00", totalCredits: 0, grades: [] };
+  }
+
+  const grades = viewCourseGrades(student.id);
+  const totalCredits = grades.reduce((sum, item) => sum + Number(item.credits || 0), 0);
+  const totalQualityPoints = grades.reduce(
+    (sum, item) => sum + Number(item.points || 0) * Number(item.credits || 0),
+    0
+  );
+  const gpa = totalCredits > 0 ? (totalQualityPoints / totalCredits).toFixed(2) : "0.00";
+
+  return {
+    studentId: student.id,
+    studentName: student.name,
+    gpa,
+    totalCredits,
+    grades
+  };
+}
+
+function viewAcademicHolds(studentId) {
+  const db = getDB();
+  const student = studentId
+    ? db.students.find(item => item.id === studentId)
+    : getActiveStudent(db);
+  if (!student) {
+    return { hasHold: false, statusText: "Unknown", holds: [] };
+  }
+
+  if (!student.hold) {
+    return {
+      hasHold: false,
+      statusText: "No Active Holds",
+      holds: []
+    };
+  }
+
+  return {
+    hasHold: true,
+    statusText: "Active Administrative / Academic Hold",
+    holds: [
+      {
+        type: "Academic / Administrative Hold",
+        reason: "Registration is currently restricted pending advisor or administrative clearance.",
+        placedBy: "Registrar / Administrator",
+        actionRequired: "Contact the Administrator to remove the hold before registering for courses."
+      }
+    ]
+  };
+}
